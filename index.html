@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selam &amp; Dawit · Wedding Celebration</title>
+<meta name="description" content="invite you to celebrate our wedding">
+<meta property="og:title" content="Selam &amp; Dawit · Wedding Celebration">
+<meta property="og:description" content="invite you to celebrate our wedding">
+<!-- Open Graph images require absolute paths on GitHub Pages -->
+<meta property="og:image" content="https://enkuvitedigitalinvitation-gif.github.io/ENKUVITE-Digital-Invitation/assets/gallery/photo1.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M8 5h16l6 8-14 15L2 13z' fill='%23d4af62'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Noto+Sans+Ethiopic:wght@400;500;600&family=Noto+Serif+Ethiopic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ENKUVITE ዕንቁ ቫይት — colours are overridden by data/invitation.json → theme */
+:root{
+  --bg:#2b0911; --surface:#47121f; --ink:#fff5ef; --muted:#e8cac6; --accent:#e9bd72; --door:#7a1126;
+  --display:"Cormorant Garamond","Noto Serif Ethiopic",serif;
+  --body:"Jost","Noto Sans Ethiopic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 1.05rem/1.75 var(--body);overflow-x:hidden}
+body.locked{overflow:hidden}
+img,video,iframe,canvas{max-width:100%;display:block}
+h1,h2,h3,.names{font-family:var(--display);font-weight:500;line-height:1.2;overflow-wrap:anywhere}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{color:var(--accent);letter-spacing:.14em;font-size:.9rem}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.8rem;border:1px solid var(--accent);border-radius:99px;background:transparent;color:var(--ink);font:500 1rem var(--body);text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #0006}
+.btn.solid{background:var(--accent);color:var(--bg)}
+.btn:disabled{opacity:.5;cursor:wait}
+
+.gem{display:inline-block;width:1.1em;height:1em;background:var(--accent);clip-path:polygon(22% 0,78% 0,100% 33%,50% 100%,0 33%);vertical-align:-.1em}
+#loader{position:fixed;inset:0;z-index:60;display:grid;place-content:center;justify-items:center;gap:1rem;background:var(--bg);text-align:center;padding:2rem}
+#loader .gem{font-size:2.6rem;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.9)}}
+
+/* ---------- Cover and doors ---------- */
+#cover{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5vh;padding:2vh 16px;background:radial-gradient(circle at 50% 35%,var(--surface),var(--bg) 75%);overflow:auto}
+.portal{position:relative;flex:none;height:min(55vh,128vw,620px);aspect-ratio:2/3;perspective:1400px;border-radius:999px 999px 6px 6px;box-shadow:0 0 0 2px var(--accent),0 0 0 9px var(--bg),0 0 0 10px var(--accent),0 30px 80px #000a;transition:transform 2.4s cubic-bezier(.6,0,.3,1) .5s}
+.beyond{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 50% 65%,#fffdf4,#ffe8b0 35%,var(--accent) 100%)}
+.door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(100deg,#0004,#fff1 45%,#0005),var(--door);border:1px solid var(--accent);transition:transform 1.9s cubic-bezier(.65,0,.25,1),filter 1.9s;backface-visibility:hidden}
+.door.left{left:0;transform-origin:left;border-radius:999px 0 0 6px/ 33.4% 0 0 6px;border-top-left-radius:100% 33.333%}
+.door.right{right:0;transform-origin:right;border-radius:0 0 6px 0;border-top-right-radius:100% 33.333%}
+.door i{position:absolute;left:16%;right:16%;border:1px solid var(--accent);outline:1px solid var(--accent);outline-offset:5px;opacity:.7}
+.door i:first-child{top:24%;height:36%;border-radius:99px 99px 2px 2px}
+.door i:nth-child(2){bottom:7%;height:26%}
+.door b{position:absolute;top:63%;width:13px;aspect-ratio:1;border-radius:50%;border:2px solid var(--accent);box-shadow:0 0 12px var(--accent)}
+.door.left b{right:7px}.door.right b{left:7px}
+.opening .door.left{transform:rotateY(-108deg);filter:brightness(1.35)}
+.opening .door.right{transform:rotateY(108deg);filter:brightness(1.35)}
+.opening .portal{transform:scale(3.4)}
+.cover-text{text-align:center;max-width:34rem;transition:opacity .5s}
+.cover-text h1{font-size:clamp(1.8rem,6vw,3rem)}
+.cover-text .btn{margin-top:1.2vh;animation:glow 2.4s ease-in-out infinite}
+.guest{color:var(--accent)}
+@keyframes glow{50%{box-shadow:0 0 28px var(--accent)}}
+.opening .cover-text{opacity:0}
+#flash{position:fixed;inset:0;z-index:45;background:#fff6dc;opacity:0;pointer-events:none;transition:opacity .9s}
+#flash.on{opacity:1}
+
+/* ---------- Navigation ---------- */
+#nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;gap:.25rem;overflow-x:auto;padding:max(8px,env(safe-area-inset-top)) 10px 8px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);scrollbar-width:none}
+#nav a{flex:none;padding:.35rem .8rem;border-radius:99px;font-size:.85rem;text-decoration:none;color:var(--muted)}
+#nav a:first-child{margin-left:auto}#nav a:last-child{margin-right:auto}
+#nav a.active{color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:end center;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:var(--surface) center/cover;animation:drift 18s ease-out both}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,color-mix(in srgb,var(--bg) 75%,transparent) 65%,var(--bg))}
+@keyframes drift{from{transform:scale(1.12)}}
+.hero-text{position:relative;padding:6rem 20px 7rem;animation:rise 1.4s .2s both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.hero .names{font-size:clamp(3rem,12vw,6.5rem)}
+.hero-date{letter-spacing:.08em}
+.scroll-cue{display:block;width:18px;height:18px;margin:1.5rem auto 0;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);animation:pulse 2s infinite}
+
+/* ---------- Sections ---------- */
+.sec{max-width:1080px;margin:0 auto;padding:clamp(4rem,10vw,7rem) 20px;text-align:center;scroll-margin-top:20px}
+.narrow{max-width:760px}
+.sec h2{font-size:clamp(2rem,6vw,3.1rem);margin-bottom:2rem}
+.sec h2::after{content:"◆";display:block;color:var(--accent);font-size:.7rem;margin-top:.6rem}
+.lead{font-size:1.15rem;white-space:pre-line}
+.sign{margin-top:1.5rem;font:italic 500 1.5rem var(--display);color:var(--accent)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+
+#messages{display:grid;gap:3.5rem;max-width:720px;margin:auto}
+.message h3{color:var(--accent);font-size:1.6rem;margin-bottom:.8rem}
+.message p{white-space:pre-line}
+.message.quote p{font:italic 500 clamp(1.5rem,4.5vw,2.1rem)/1.5 var(--display);padding:2rem 0;border-block:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.message cite{display:block;margin-top:.8rem;color:var(--muted);font-style:normal}
+
+.photos{columns:3 260px;column-gap:14px}
+.photos button{display:block;width:100%;margin-bottom:14px;padding:0;border:0;background:var(--surface);border-radius:8px;overflow:hidden;cursor:zoom-in;break-inside:avoid}
+.photos img{width:100%;height:auto;transition:transform .8s}
+.photos button:hover img{transform:scale(1.05)}
+
+#videos{display:grid;gap:2.5rem}
+.frame{aspect-ratio:16/9;border:1px solid var(--accent);border-radius:12px;overflow:hidden;background:#000}
+.frame video,.frame iframe{width:100%;height:100%;border:0;object-fit:contain}
+figcaption{margin-top:.8rem;color:var(--muted)}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:color-mix(in srgb,var(--accent) 35%,transparent);border-block:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.facts div{background:var(--bg);padding:1.5rem 1rem}
+.facts small{display:block;color:var(--accent)}
+.facts strong{display:block;font:600 1.35rem/1.4 var(--display)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:2rem 0}
+.map iframe{width:100%;height:320px;border:0;border-radius:12px;background:var(--surface)}
+.program{list-style:none;max-width:480px;margin:3rem auto 0;text-align:left}
+.program li{display:grid;grid-template-columns:6.5rem 1fr;gap:1.5rem;padding:0 0 1.6rem;position:relative}
+.program time{color:var(--accent);text-align:right}
+.program span{border-left:1px solid var(--accent);padding-left:1.5rem;position:relative}
+.program span::before{content:"";position:absolute;left:-5px;top:.65em;width:9px;height:9px;background:var(--accent);transform:rotate(45deg)}
+
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.clock div{padding:1.2rem .2rem;background:var(--surface);border-radius:99px 99px 10px 10px}
+.clock strong{display:block;font:600 clamp(1.8rem,8vw,3.4rem)/1.2 var(--display);font-variant-numeric:tabular-nums}
+.clock small{color:var(--muted);font-size:.78rem}
+
+#cardCanvas{width:min(420px,100%);height:auto;margin:auto;border-radius:6px;box-shadow:0 24px 60px #0008;background:var(--surface)}
+
+footer{text-align:center;padding:4rem 20px 8rem;background:var(--surface)}
+footer .names{font-size:2.2rem}
+.brand{margin-top:2rem;color:var(--muted);font-size:.9rem}
+.phone{margin-top:1rem}
+
+/* ---------- Music player ---------- */
+#player{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:25;display:flex;flex-direction:row-reverse;align-items:center;gap:10px;padding:5px;border:1px solid var(--accent);border-radius:99px;background:var(--bg)}
+#playBtn{width:46px;height:46px;border:0;border-radius:50%;background:var(--accent);color:var(--bg);cursor:pointer;display:grid;place-items:center}
+.bars{display:none;gap:3px;align-items:flex-end;height:16px}
+.bars i{width:4px;height:100%;background:currentColor;animation:eq .9s ease-in-out infinite alternate}
+.bars i:nth-child(2){animation-delay:-.5s}.bars i:nth-child(3){animation-delay:-.25s}
+@keyframes eq{from{height:25%}}
+.tri{border-left:14px solid currentColor;border-block:9px solid transparent;margin-left:4px}
+.playing .bars{display:flex}.playing .tri{display:none}
+#volume{width:0;opacity:0;accent-color:var(--accent);transition:.3s}
+#player:hover #volume,#player:focus-within #volume{width:90px;opacity:1;margin-left:8px}
+
+/* ---------- Lightbox ---------- */
+#lightbox{position:fixed;inset:0;z-index:50;background:#000f;display:grid;place-items:center;color:#fff;touch-action:pan-y pinch-zoom}
+#lightbox figure{text-align:center;padding:60px 12px}
+#lightbox img{max-width:94vw;max-height:78vh;margin:auto;animation:fade .45s}
+@keyframes fade{from{opacity:0;transform:scale(.96)}}
+#lightbox button{position:absolute;z-index:1;width:48px;height:48px;border:0;border-radius:50%;background:#fff2;color:#fff;font-size:1.9rem;cursor:pointer}
+.lb-close{top:12px;right:12px}.lb-prev{left:10px;bottom:16px}.lb-next{right:10px;bottom:16px}
+
+#toast{position:fixed;left:16px;right:16px;bottom:90px;z-index:70;max-width:460px;margin:auto;padding:.8rem 1.2rem;border-radius:10px;background:#fff;color:#222;text-align:center}
+
+
+/* ---------- Full-site background: video, photo or animation ---------- */
+html{background:var(--bg)}
+body{background:transparent}
+#bg{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;overflow:hidden;background:radial-gradient(circle at 50% 35%,var(--surface),var(--bg) 75%)}
+
+/* FIXED: Changed to object-fit: contain so the whole photo is visible without zooming */
+#bg video,#bg canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+#bg img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;animation:none;}
+
+#bg::after{content:"";position:absolute;inset:0;z-index:3;background:var(--bg);opacity:var(--dim,.5);pointer-events:none}
+#cover{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+
+/* ---------- Opening words emerge one after another ---------- */
+.hero{place-items:center;overflow:visible}
+.hero-text{animation:none;text-shadow:0 2px 4px #000,0 3px 22px #000}
+.hero-text::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 80%,transparent),transparent)}
+.hero-text>*{animation:emerge 1.8s cubic-bezier(.2,.8,.2,1) both}
+.scroll-cue{transform:rotate(45deg);translate:0 0}
+@keyframes emerge{from{opacity:0;filter:blur(14px);scale:.86;translate:0 24px}}
+
+/* ---------- Framed panels that emerge while scrolling ---------- */
+#main>section,#main>footer{position:relative;width:calc(100% - 56px);max-width:660px;margin:0 auto 18vh;padding:3.2rem 1.4rem 2.6rem;text-align:center;
+  background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--accent);border-radius:20px;
+  box-shadow:0 0 34px color-mix(in srgb,var(--accent) 30%,transparent),0 24px 60px #0008;scroll-margin-top:24px}
+#main>#gallery{max-width:860px}
+#main>section::before,#main>footer::before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:14px;pointer-events:none}
+#main>footer{margin-bottom:0;top:-6vh}
+#main>.panel{opacity:0;transform:translateY(70px) scale(.92);filter:blur(12px);transition:opacity 1.1s,transform 1.3s cubic-bezier(.2,.8,.2,1),filter 1.1s}
+#main>.panel.in{opacity:1;transform:none;filter:none}
+.panel>*{position:relative;opacity:0;translate:0 22px;transition:opacity .9s,translate .9s}
+.panel.in>*{opacity:1;translate:0 0}
+.panel.in>:nth-child(2){transition-delay:.35s}
+.panel.in>:nth-child(3){transition-delay:.7s}
+.panel.in>:nth-child(n+4){transition-delay:1s}
+.sec h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:1.6rem}
+.facts{grid-template-columns:1fr;background:none}
+.facts div{background:none;padding:.8rem}
+.photos{columns:2 150px;column-gap:10px}
+.photos button{margin-bottom:10px}
+.program li{grid-template-columns:5.2rem 1fr;gap:1rem}
+.clock div{background:color-mix(in srgb,var(--surface) 85%,transparent)}
+
+/* ---------- Side progress dots ---------- */
+#nav{top:50%;left:auto;right:6px;transform:translateY(-50%);flex-direction:column;gap:6px;padding:0;background:none;backdrop-filter:none;overflow:visible}
+#nav a,#nav a:first-child,#nav a:last-child{width:16px;height:16px;margin:0;padding:0;font-size:0;display:grid;place-items:center;box-shadow:none}
+#nav a::before{content:"";width:8px;height:8px;border:1px solid var(--accent);transform:rotate(45deg);transition:.3s}
+#nav a.active{box-shadow:none}
+#nav a.active::before{background:var(--accent);box-shadow:0 0 10px var(--accent);transform:rotate(45deg) scale(1.4)}
+
+@media(max-width:520px){.photos{columns:2 110px}#volume{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important;scroll-behavior:auto!important}.reveal,#main>.panel,.panel>*{opacity:1;transform:none;filter:none;translate:0 0}}
+
+#bg canvas{z-index:2;pointer-events:none}
+
+/* ---------- Gallery: scattered wedding collage ---------- */
+.photos{columns:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:26px 0;align-items:start;max-width:620px;margin:auto}
+.photos button{position:relative;margin:0;padding:7px;overflow:visible;background:#fffaf2;border-radius:4px;box-shadow:0 16px 34px #0009;transition:opacity 1s,transform 1.1s cubic-bezier(.2,.8,.2,1),rotate .5s,scale .5s}
+.photos button img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.photos button:hover,.photos button:focus-visible{rotate:0deg;scale:1.04;z-index:3}
+.photos button:hover img{transform:none}
+.photos button.reveal:not(.in){transform:translateX(-60px) scale(.85)}
+.photos button.reveal:nth-child(odd):not(.in){transform:translateX(60px) scale(.85)}
+.photos button:nth-child(6n+1){grid-column:1/-1;justify-self:center;width:80%;aspect-ratio:3/4;border-radius:999px 999px 14px 14px;background:linear-gradient(135deg,#fbe7b5,var(--accent),#9c7432)}
+.photos button:nth-child(6n+2){grid-column:1/5;aspect-ratio:4/5;rotate:-6deg;padding-bottom:34px}
+.photos button:nth-child(6n+3){grid-column:4/7;aspect-ratio:3/4;rotate:7deg;margin:84px 0 0 -14px;z-index:1;padding-bottom:30px}
+.photos button:nth-child(6n+4){grid-column:1/5;aspect-ratio:1;border-radius:50%;background:var(--accent);padding:5px;width:94%}
+.photos button:nth-child(6n+5){grid-column:4/7;aspect-ratio:2/3;border-radius:50%;background:var(--accent);padding:5px;margin:90px 0 0 -8px;z-index:1}
+.photos button:nth-child(6n){grid-column:1/-1;justify-self:center;width:94%;aspect-ratio:4/3;rotate:-2deg;padding-bottom:36px}
+.photos button:is(:nth-child(6n+2),:nth-child(6n+3),:nth-child(6n))::after{content:attr(data-caption);position:absolute;left:4px;right:4px;bottom:3px;color:#6d1022;font:italic 500 .95rem/1.7 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#main>#gallery{overflow:clip}
+@media(max-width:520px){.photos{gap:20px 0}.photos button{margin-bottom:0}}
+
+/* ---------- Elegant opening: medallion door cover + stacked names ---------- */
+#cover{gap:2vh;padding:3vh 16px 2vh}
+#cover::before,#cover::after{content:"";position:fixed;pointer-events:none;border-radius:20px;transition:opacity .6s}
+#cover::before{inset:10px;border:1px solid color-mix(in srgb,var(--accent) 70%,transparent)}
+#cover::after{inset:16px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent)}
+#cover.opening::before,#cover.opening::after{opacity:0}
+.portal{height:min(46vh,112vw,520px);margin-top:26px}
+.portal::before{content:"";position:absolute;top:-34px;left:50%;translate:-50% 0;width:24px;height:22px;background:var(--accent);clip-path:polygon(22% 0,78% 0,100% 33%,50% 100%,0 33%);filter:drop-shadow(0 0 8px var(--accent))}
+.mono{position:absolute;left:50%;top:43%;translate:-50% -50%;z-index:3;width:clamp(84px,23vw,116px);aspect-ratio:1;display:grid;place-content:center;justify-items:center;border-radius:50%;
+  border:1px solid var(--accent);outline:1px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:5px;
+  background:radial-gradient(circle,var(--door),var(--bg));box-shadow:0 0 28px color-mix(in srgb,var(--accent) 45%,transparent);
+  font:600 clamp(1.5rem,6vw,2.1rem)/1 var(--display);color:var(--accent);letter-spacing:.04em;pointer-events:none;transition:opacity .5s}
+.mono .gem{font-size:.45rem;margin:.35rem 0}
+.opening .mono{opacity:0}
+.cover-text{max-width:30rem}
+.cover-text .eyebrow,.hero .eyebrow{display:flex;align-items:center;justify-content:center;gap:.9rem;font-size:.78rem;letter-spacing:.26em;text-transform:uppercase}
+.cover-text .eyebrow::before,.cover-text .eyebrow::after,.hero .eyebrow::before,.hero .eyebrow::after{content:"";flex:0 1 3.2rem;height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
+.cover-text .eyebrow::after,.hero .eyebrow::after{transform:scaleX(-1)}
+.cover-text h1{font-size:clamp(2.3rem,10vw,3.7rem);line-height:1.05;margin:.35rem 0 0}
+.amp{font-style:italic;font-weight:500;color:var(--accent);padding:0 .12em}
+.rule{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:.55rem auto;color:var(--accent)}
+.rule::before,.rule::after{content:"";width:min(22vw,5.5rem);height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
+.rule::after{transform:scaleX(-1)}
+.rule .gem{font-size:.7rem}
+#coverSub{font:italic 500 clamp(1.1rem,4vw,1.4rem)/1.4 var(--display);color:var(--muted)}
+.cover-text .btn{margin-top:1.6vh;letter-spacing:.06em}
+
+.hero-text{max-width:30rem;padding:5.5rem 20px 6rem}
+.hero .names{display:flex;flex-direction:column;align-items:center;font-size:clamp(3.4rem,17vw,6.2rem);line-height:.95;margin:.5rem 0 0}
+.hero .names .amp{display:flex;align-items:center;gap:.7rem;font-size:.42em;line-height:1.5;padding:0}
+.hero .names .amp::before,.hero .names .amp::after{content:"";width:min(18vw,4rem);height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
+.hero .names .amp::after{transform:scaleX(-1)}
+.hero-date{font:600 clamp(1.15rem,4.6vw,1.6rem)/1.35 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:.2rem}
+.hero-place{margin-top:.5rem;letter-spacing:.06em;color:var(--ink)}
+.hero-text>:nth-child(2){animation-delay:.6s}
+.hero-text>:nth-child(3){animation-delay:1.2s}
+.hero-text>:nth-child(4){animation-delay:1.7s}
+.hero-text>:nth-child(5){animation-delay:2.1s}
+.hero-text>:nth-child(6){animation:emerge 1s 2.6s both}
+#cover{background:linear-gradient(transparent 30%,color-mix(in srgb,var(--bg) 78%,transparent) 62%),color-mix(in srgb,var(--bg) 50%,transparent)}
+.cover-text .eyebrow{white-space:nowrap;letter-spacing:.18em;font-size:.72rem;color:color-mix(in srgb,var(--accent) 80%,#fff)}
+.cover-text .eyebrow,.cover-text h1,#coverSub{text-shadow:0 1px 3px #000,0 2px 14px #000}
+.hero-text::before{inset:-2rem 0;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 90%,transparent) 55%,transparent)}
+.hero .eyebrow{color:color-mix(in srgb,var(--accent) 80%,#fff);letter-spacing:.2em}
+.hero-date{color:color-mix(in srgb,var(--accent) 75%,#fff)}
+
+/* ---------- Compact layout: less empty space, bigger words, visible photo ---------- */
+#cover{justify-content:space-evenly;gap:1vh;padding:3.5vh 18px 3vh;
+  background:linear-gradient(transparent 38%,color-mix(in srgb,var(--bg) 72%,transparent) 100%)}
+.portal{height:min(40vh,104vw,460px);margin-top:20px}
+.cover-text{max-width:34rem;width:100%}
+.cover-text .eyebrow{font-size:.9rem;letter-spacing:.2em;color:#fff3d6}
+.cover-text h1{font-size:clamp(2.9rem,14.5vw,5rem);line-height:1;margin:.3rem 0 0}
+.cover-text .rule{margin:.4rem auto}
+#coverSub{font-size:clamp(1.25rem,5.2vw,1.7rem)}
+.cover-when{font:600 clamp(1.05rem,4.6vw,1.4rem)/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#ffd98f;margin-top:.5rem}
+.cover-where{font-size:clamp(1rem,4vw,1.2rem);color:#fff;letter-spacing:.04em}
+.cover-text .eyebrow,.cover-text h1,#coverSub,.cover-when,.cover-where{text-shadow:0 1px 3px #000,0 2px 16px #000,0 0 30px #0009}
+.cover-text .btn{margin-top:1.2vh;min-height:52px;font-size:1.1rem}
+
+.hero .names{font-size:clamp(3.6rem,18vw,6.8rem)}
+.hero .eyebrow{font-size:.95rem}
+.hero-date{white-space:pre-line;font-size:clamp(1.25rem,5.2vw,1.8rem)}
+.hero-place{font-size:clamp(1.05rem,4.2vw,1.3rem)}
+
+#main>section,#main>footer{width:calc(100% - 44px);max-width:780px;margin-bottom:7vh;padding:2.2rem 1.2rem 1.8rem}
+#main>#gallery{max-width:900px}
+#main>footer{top:0;margin-bottom:5.5rem}
+.sec h2{margin-bottom:1rem}
+.lead{font-size:1.12rem}
+#messages{gap:1.4rem}
+.message h3{margin-bottom:.4rem}
+.message.quote p{padding:.9rem 0}
+.facts div{padding:.45rem}
+.actions{margin:1.1rem 0}
+.program{margin:1.4rem auto 0}
+.program li{padding-bottom:.9rem}
+.clock div{padding:.9rem .2rem}
+.sign{margin-top:1rem}
+.brand{margin-top:1.2rem}
+.photos{gap:12px 0}
+.photos button:nth-child(6n+3){margin-top:44px}
+.photos button:nth-child(6n+5){margin-top:48px}
+@media(max-width:520px){.photos{gap:10px 0}}
+</style>
+</head>
+<body class="locked">
+
+<div id="bg" aria-hidden="true"></div>
+
+<div id="loader" role="status"><span class="gem" aria-hidden="true"></span><p id="loaderText">ENKUVITE ዕንቁ ቫይት</p></div>
+
+<section id="cover" aria-labelledby="coverTitle" hidden>
+  <div class="portal">
+    <div class="beyond" aria-hidden="true"></div>
+    <div class="mono" id="mono" aria-hidden="true" hidden></div>
+    <div class="door left" aria-hidden="true"><i></i><i></i><b></b></div>
+    <div class="door right" aria-hidden="true"><i></i><i></i><b></b></div>
+  </div>
+  <div class="cover-text">
+    <p class="eyebrow" id="coverEyebrow"></p>
+    <h1 id="coverTitle"></h1>
+    <div class="rule" aria-hidden="true"><i class="gem"></i></div>
+    <p id="coverSub"></p>
+    <p class="cover-when" id="coverWhen" hidden></p>
+    <p class="cover-where" id="coverWhere" hidden></p>
+    <p class="guest" id="guest" hidden></p>
+    <button class="btn solid" id="openBtn" type="button"></button>
+  </div>
+</section>
+
+<div id="flash" aria-hidden="true"></div>
+
+<nav id="nav" aria-label="Sections" hidden></nav>
+
+<main id="main" hidden>
+  <header class="hero" id="home">
+    <div class="hero-text">
+      <p class="eyebrow" id="heroEyebrow"></p>
+      <h2 class="names" id="heroNames" tabindex="-1"></h2>
+      <div class="rule" aria-hidden="true"><i class="gem"></i></div>
+      <p class="hero-date" id="heroDate"></p>
+      <p class="hero-place" id="heroPlace"></p>
+      <a class="scroll-cue" href="#welcome" aria-label="Scroll down"></a>
+    </div>
+  </header>
+
+  <section id="welcome" class="sec narrow reveal">
+    <h2 id="welcomeTitle"></h2>
+    <p class="lead" id="welcomeText"></p>
+    <p class="sign" id="welcomeSign"></p>
+  </section>
+
+  <section id="story" class="sec"><h2 class="reveal"></h2><div id="messages"></div></section>
+
+  <section id="gallery" class="sec"><h2 class="reveal"></h2><div id="photos" class="photos"></div></section>
+
+  <section id="video" class="sec narrow"><h2 class="reveal"></h2><div id="videos"></div></section>
+
+  <section id="event" class="sec narrow">
+    <h2 class="reveal"></h2>
+    <div class="facts reveal" id="facts"></div>
+    <div class="actions reveal">
+      <a class="btn solid" id="mapLink" target="_blank" rel="noopener"></a>
+      <button class="btn" id="calBtn" type="button"></button>
+    </div>
+    <div class="map reveal" id="map"></div>
+    <ol class="program" id="program"></ol>
+  </section>
+
+  <section id="countdown" class="sec narrow reveal">
+    <h2></h2>
+    <div class="clock" id="clock" role="timer"></div>
+    <p class="lead" id="countMsg" hidden></p>
+  </section>
+
+  <section id="card" class="sec narrow reveal">
+    <h2></h2>
+    <canvas id="cardCanvas" width="1500" height="2100" role="img"></canvas>
+    <div class="actions">
+      <button class="btn solid" id="pngBtn" type="button" disabled></button>
+      <button class="btn" id="pdfBtn" type="button" disabled></button>
+    </div>
+  </section>
+
+  <footer>
+    <p class="names" id="footNames"></p>
+    <p id="footThanks"></p>
+    <p class="brand"><span class="gem" aria-hidden="true"></span> <span id="brand"></span></p>
+  </footer>
+</main>
+
+<div id="player" hidden>
+  <button id="playBtn" type="button" aria-pressed="false" aria-label="Play music"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="tri" aria-hidden="true"></span></button>
+  <input id="volume" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Music volume">
+</div>
+<audio id="music" loop preload="auto"></audio>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-close" type="button" aria-label="Close">×</button>
+  <button class="lb-prev" type="button" aria-label="Previous photo">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" type="button" aria-label="Next photo">›</button>
+</div>
+
+<div id="toast" role="alert" hidden></div>
+<noscript><p style="padding:2rem;text-align:center">Please enable JavaScript to open this invitation.</p></noscript>
+<!-- ==========  EDIT CUSTOMER DETAILS HERE  ========== -->
+<script type="application/json" id="config">
+{
+  "lang": "en",
+  "locale": "en-GB",
+  "names": "Selam & Dawit",
+  "fileName": "selam-dawit-invitation",
+  "brand": "ENKUVITE ዕንቁ ቫይት",
+  "contact": "0939437332",
+  "card": { "image": "assets/card/card.jpg" },
+  "theme": { "background": "#2b0911", "surface": "#47121f", "text": "#fff5ef", "muted": "#e8cac6", "accent": "#e9bd72", "door": "#7a1126" },
+  "cover": { "eyebrow": "Together with our families", "subtitle": "invite you to celebrate our wedding" },
+  "background": { 
+    "type": "auto", 
+    "folder": "assets/whole-background", 
+    "images": ["site-photo.jpg", "site-photo2.jpg", "site-photo3.jpg", "site-photo4.jpg"], 
+    "animation": true, 
+    "dim": 0.22, 
+    "position": "center" 
+  },
+  "hero": { "eyebrow": "Save the Date", "image": "assets/gallery/photo1.jpg" },
+  "music": { "src": "assets/audio/music.mp3" },
+  "welcome": {
+    "title": "Dear Families and Friends",
+    "text": "Together with our families, {names} invite you to share in our joy as we celebrate our wedding on {date} at {venue}.\n\nIt would be our honour to have you with us for an evening of love, laughter and memories.",
+    "signature": "With love, {names}"
+  },
+  "messages": [
+    { "type": "quote", "text": "ፍቅር ይታገሣል፥ ቸርነትንም ያደርጋል።", "by": "1ኛ ቆሮንቶስ 13:4" }
+  ],
+  "gallery": [
+    { "src": "assets/gallery/photo1.jpg", "caption": "The beginning" },
+    { "src": "assets/gallery/photo2.jpg", "caption": "Golden evening" },
+    { "src": "assets/gallery/photo3.jpg", "caption": "Together" },
+    { "src": "assets/gallery/photo4.jpg", "caption": "The promise" },
+    { "src": "assets/gallery/photo5.jpg", "caption": "Joy" },
+    { "src": "assets/gallery/photo6.jpg", "caption": "Forever" }
+  ],
+  "videos": [
+    { "src": "assets/film/film.mp4", "poster": "assets/gallery/photo2.jpg", "caption": "A short message for you" }
+  ],
+  "event": {
+    "title": "Wedding Celebration",
+    "start": "2027-01-23T14:00:00+03:00",
+    "end": "2027-01-23T20:00:00+03:00",
+    "timeZone": "Africa/Addis_Ababa",
+    "dateText": "",
+    "timeText": "",
+    "altDate": "",
+    "venue": "Skylight Hotel",
+    "address": "Bole, Addis Ababa, Ethiopia",
+    "mapQuery": "Ethiopian Skylight Hotel, Addis Ababa",
+    "mapUrl": "",
+    "showMap": true,
+    "program": [
+      { "time": "2:00 PM", "title": "Guest arrival" },
+      { "time": "3:00 PM", "title": "Ceremony and blessing" },
+      { "time": "4:30 PM", "title": "Dinner" },
+      { "time": "6:00 PM", "title": "Music and celebration" }
+    ]
+  },
+  "thanks": "We cannot wait to celebrate with you."
+}
+</script>
+
+<script src="assets/event/event.js"></script>
+<script>
+/* ENKUVITE — printable invitation card (5×7 in at 300 dpi) and PNG / PDF export. */
+'use strict';
+const Card = (() => {
+  const W = 1500, H = 2100;
+  const DISPLAY = '"Cormorant Garamond","Noto Serif Ethiopic",serif';
+  const BODY = '"Jost","Noto Sans Ethiopic",sans-serif';
+
+  /* Word-wrap that also breaks very long words. */
+  function wrap(g, text, max) {
+    const lines = []; let line = '';
+    for (let word of String(text).split(/\s+/)) {
+      const test = line ? line + ' ' + word : word;
+      if (g.measureText(test).width <= max) { line = test; continue; }
+      if (line) lines.push(line);
+      line = '';
+      for (const ch of word) {
+        if (g.measureText(line + ch).width > max) { lines.push(line); line = ''; }
+        line += ch;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  async function draw(canvas, info, theme) {
+    const text = Object.values(info).join(' ');
+    try {
+      await Promise.all([`600 80px ${DISPLAY}`, `400 40px ${BODY}`].map(f => document.fonts.load(f, text)));
+    } catch { /* system fonts are an acceptable fallback */ }
+
+    const g = canvas.getContext('2d');
+    g.fillStyle = theme.background; g.fillRect(0, 0, W, H);
+    g.strokeStyle = theme.accent;
+    g.lineWidth = 6; g.strokeRect(60, 60, W - 120, H - 120);
+    g.lineWidth = 2; g.strokeRect(82, 82, W - 164, H - 164);
+    /* arch, echoing the website's doorway */
+    g.beginPath(); g.moveTo(150, 1950); g.lineTo(150, 750);
+    g.arc(W / 2, 750, 600, Math.PI, 0); g.lineTo(1350, 1950); g.closePath(); g.stroke();
+
+    /* Lay out as blocks first so long text shrinks to fit instead of overlapping. */
+    const blocks = [
+      [info.eyebrow, 48, BODY, 400, theme.accent, 50],
+      [info.names, 150, DISPLAY, 600, theme.text, 60],
+      [info.title, 70, DISPLAY, 500, theme.text, 80],
+      [info.date, 64, DISPLAY, 600, theme.accent, 16],
+      [info.time, 50, BODY, 400, theme.text, 70],
+      [info.venue, 62, DISPLAY, 600, theme.text, 16],
+      [info.address, 46, BODY, 400, theme.text, 0]
+    ].filter(b => b[0]);
+
+    let scale = 1, rows, height;
+    do {
+      height = 0;
+      rows = blocks.map(([t, size, font, weight, color, gap]) => {
+        const px = size * scale;
+        g.font = `${weight} ${px}px ${font}`;
+        const lines = wrap(g, t, 960);
+        height += lines.length * px * 1.25 + gap * scale;
+        return { lines, px, font, weight, color, gap: gap * scale };
+      });
+      scale -= .05;
+    } while (height > 1330 && scale > .4);
+
+    g.textAlign = 'center'; g.textBaseline = 'top';
+    let y = 520 + Math.max(0, (1330 - height) / 2);
+    for (const r of rows) {
+      g.font = `${r.weight} ${r.px}px ${r.font}`; g.fillStyle = r.color;
+      for (const line of r.lines) { g.fillText(line, W / 2, y); y += r.px * 1.25; }
+      y += r.gap;
+    }
+    /* gem mark */
+    g.fillStyle = theme.accent; g.beginPath();
+    [[715, 310], [785, 310], [815, 345], [750, 420], [685, 345]].forEach(([x, py], i) => g[i ? 'lineTo' : 'moveTo'](x, py));
+    g.fill();
+    g.font = `400 36px ${BODY}`; g.fillText(info.brand, W / 2, 1980);
+  }
+
+  /* Use the customer's own card picture (assets/card/card.jpg) if it exists. */
+  function picture(canvas, src) {
+    return new Promise(done => {
+      if (!src) return done(false);
+      const img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, 3000 / Math.max(img.naturalWidth, img.naturalHeight));
+        canvas.width = Math.round(img.naturalWidth * k); canvas.height = Math.round(img.naturalHeight * k);
+        const g = canvas.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, canvas.width, canvas.height);
+        g.drawImage(img, 0, 0, canvas.width, canvas.height);
+        done(true);
+      };
+      img.onerror = () => done(false);
+      img.src = src;
+    });
+  }
+
+  function save(blob, name) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  }
+
+  const toBlob = (c, type, q) => new Promise((ok, fail) =>
+    c.toBlob(b => b ? ok(b) : fail(new Error('Export failed')), type, q));
+
+  /* A one-page PDF containing the card as a JPEG — no external library needed. */
+  async function pdfBlob(canvas) {
+    const jpg = new Uint8Array(await (await toBlob(canvas, 'image/jpeg', .95)).arrayBuffer());
+    const enc = new TextEncoder(), parts = [], offsets = [];
+    let length = 0;
+    const add = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); length += b.length; };
+    const obj = (n, ...body) => { offsets[n] = length; add(`${n} 0 obj\n`); body.forEach(add); add('\nendobj\n'); };
+    const ph = Math.round(360 * canvas.height / canvas.width);
+    const content = `q 360 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+    add('%PDF-1.4\n');
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+    obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 360 ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+    obj(4, `<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`, jpg, '\nendstream');
+    obj(5, `<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+    const xref = length;
+    add('xref\n0 6\n0000000000 65535 f \n');
+    for (let i = 1; i <= 5; i++) add(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+    add(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+
+  return {
+    draw, picture,
+    png: async (c, name) => save(await toBlob(c, 'image/png'), name + '.png'),
+    pdf: async (c, name) => save(await pdfBlob(c), name + '.pdf'),
+    save
+  };
+})();
+</script>
+<script>
+/* ENKUVITE ዕንቁ ቫይት — invitation engine.
+   Do not put customer details here. Edit the "config" block above instead. */
+'use strict';
+
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const el = (tag, props = {}, ...kids) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...kids.filter(Boolean));
+  return node;
+};
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const LABELS = {
+  open: 'Open the invitation', story: 'Our story', gallery: 'Gallery', video: 'Film',
+  event: 'Event Timeline', countdown: 'Until our Big Day', card: 'Your invitation card',
+  home: 'Home', welcome: 'Welcome', date: 'Date', time: 'Time', venue: 'Venue',
+  map: 'Open in Google Maps', calendar: 'Add to calendar',
+  png: 'Download PNG', pdf: 'Download PDF',
+  days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds',
+  today: 'Today is the day!', passed: 'Thank you for celebrating with us.', dear: 'Dear',
+  musicError: 'The music could not be played.', cardError: 'The card could not be created.'
+};
+
+let toastTimer;
+function toast(message) {
+  const t = $('#toast');
+  t.textContent = message; t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 5000);
+}
+
+/* Only allow relative paths and http(s) links from the config. */
+function safeUrl(url) {
+  if (!url) return '';
+  try {
+    const u = new URL(url, location.href);
+    return ['http:', 'https:', 'file:'].includes(u.protocol) ? u.href : '';
+  } catch { return ''; }
+}
+
+async function load() {
+  return JSON.parse($('#config').textContent);
+}
+
+function applyTheme(theme = {}) {
+  const map = { background: '--bg', surface: '--surface', text: '--ink', muted: '--muted', accent: '--accent', door: '--door' };
+  for (const [key, prop] of Object.entries(map))
+    if (theme[key]) document.documentElement.style.setProperty(prop, theme[key]);
+  const css = getComputedStyle(document.documentElement);
+  const read = p => css.getPropertyValue(p).trim();
+  return { background: read('--bg'), text: read('--ink'), accent: read('--accent') };
+}
+
+/* ---------- Content ---------- */
+function eventTimes(ev) {
+  const start = new Date(ev.start);
+  const valid = !Number.isNaN(start.getTime());
+  const end = ev.end ? new Date(ev.end) : new Date(start.getTime() + 4 * 3600e3);
+  return { start, end, valid };
+}
+
+function format(cfg) {
+  const ev = cfg.event, { start, valid } = eventTimes(ev);
+  const intl = options => {
+    if (!valid) return '';
+    try { return new Intl.DateTimeFormat(cfg.locale || 'en-GB', { timeZone: ev.timeZone || 'Africa/Addis_Ababa', ...options }).format(start); }
+    catch { return start.toDateString(); }
+  };
+  return {
+    date: ev.dateText || intl({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+    time: ev.timeText || intl({ hour: 'numeric', minute: '2-digit', hour12: true })
+  };
+}
+
+/* "Selam & Dawit" → two names with a styled ampersand (also "+", "and", "እና"). */
+function nameParts(names) {
+  const p = String(names || '').split(/\s*&\s*|\s+\+\s+|\s+and\s+|\s+እና\s+/i).map(x => x.trim());
+  return p.length === 2 && p[0] && p[1] ? p : null;
+}
+function setNames(id, names) {
+  const n = $('#' + id), p = nameParts(names);
+  n.setAttribute('aria-label', names);
+  if (!p) { n.textContent = names; return; }
+  const amp = el('span', { className: 'amp', textContent: '&' });
+  amp.setAttribute('aria-hidden', 'true');
+  n.replaceChildren(el('span', { textContent: p[0] }), amp, el('span', { textContent: p[1] }));
+}
+
+function render(cfg, L) {
+  const ev = cfg.event, f = format(cfg), cover = cfg.cover || {}, hero = cfg.hero || {}, hello = cfg.welcome || {};
+  document.documentElement.lang = cfg.lang || 'en';
+  document.title = `${cfg.names} · ${ev.title || ''}`;
+  const set = (id, value) => { const n = $('#' + id); n.textContent = value || ''; n.hidden = !value; };
+
+  /* Text in the config may use {names} {date} {time} {venue} {address}. */
+  const vars = { names: cfg.names, date: f.date, time: f.time, venue: ev.venue || '', address: ev.address || '' };
+  const T = x => String(x || '').replace(/\{(names|date|time|venue|address)\}/g, (m, k) => vars[k]);
+  set('coverEyebrow', T(cover.eyebrow)); setNames('coverTitle', cfg.names); set('coverSub', T(cover.subtitle));
+  set('coverWhen', f.date); set('coverWhere', [f.time, ev.venue].filter(Boolean).join('  ·  '));
+  set('openBtn', L.open);
+  const guest = new URLSearchParams(location.search).get('to');
+  if (guest) set('guest', `${L.dear} ${guest.slice(0, 60)}`);
+
+  set('heroEyebrow', T(hero.eyebrow) || ev.title); setNames('heroNames', cfg.names); set('heroDate', [f.date, ev.altDate].filter(Boolean).join('\n'));
+  set('heroPlace', [f.time, ev.venue].filter(Boolean).join('  ·  '));
+  const pair = nameParts(cfg.names), mono = $('#mono');
+  if (pair) {
+    mono.replaceChildren(el('span', { textContent: [...pair[0]][0].toUpperCase() }), el('i', { className: 'gem' }), el('span', { textContent: [...pair[1]][0].toUpperCase() }));
+    mono.hidden = false;
+  }
+  set('welcomeTitle', T(hello.title)); set('welcomeText', T(hello.text)); set('welcomeSign', T(hello.signature));
+
+  for (const id of ['story', 'gallery', 'video', 'event', 'countdown', 'card']) $(`#${id} h2`).textContent = L[id];
+
+  (cfg.messages || []).forEach(m => $('#messages').append(
+    el('article', { className: `message reveal ${m.type === 'quote' ? 'quote' : ''}` },
+      m.title && el('h3', { textContent: m.title }),
+      el('p', { textContent: T(m.text) }),
+      m.by && el('cite', { textContent: '— ' + m.by }))));
+
+  (cfg.gallery || []).forEach((p, i) => {
+    const img = el('img', { src: safeUrl(p.src), alt: p.caption || `Photo ${i + 1}`, loading: 'lazy' });
+    if (p.width && p.height) { img.width = p.width; img.height = p.height; }
+    const b = el('button', { type: 'button', className: 'reveal' }, img);
+    b.dataset.caption = p.caption || '';
+    img.onerror = () => { b.remove(); if (!$('#photos').children.length) removeSection('gallery'); };
+    $('#photos').append(b);
+  });
+
+  (cfg.videos || []).forEach(v => $('#videos').append(videoNode(v)));
+
+  const facts = [[L.date, f.date], [L.time, f.time], [L.venue, [ev.venue, ev.address].filter(Boolean).join('\n')]];
+  facts.filter(x => x[1]).forEach(([k, v]) => $('#facts').append(
+    el('div', {}, el('small', { textContent: k }), el('strong', { textContent: v, style: 'white-space:pre-line' }))));
+
+  const place = ev.mapQuery || [ev.venue, ev.address].filter(Boolean).join(', ');
+  const link = safeUrl(ev.mapUrl) || (place && 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place));
+  set('mapLink', link ? L.map : ''); if (link) $('#mapLink').href = link;
+  if ((place || ev.mapEmbed) && ev.showMap !== false) $('#map').append(el('iframe', {
+    title: L.venue, loading: 'lazy', referrerPolicy: 'no-referrer-when-downgrade',
+    src: ev.mapEmbed || `https://maps.google.com/maps?q=${encodeURIComponent(place)}&z=16&output=embed`
+  }));
+  (ev.program || []).forEach(p => $('#program').append(
+    el('li', { className: 'reveal' }, el('time', { textContent: p.time || '' }), el('span', { textContent: p.title }))));
+
+  set('calBtn', eventTimes(ev).valid ? L.calendar : '');
+  set('pngBtn', L.png); set('pdfBtn', L.pdf);
+  set('footNames', cfg.names); set('footThanks', T(cfg.thanks));
+  set('brand', cfg.brand || 'ENKUVITE ዕንቁ ቫይት');
+  if (cfg.contact) $('footer').append(el('p', { className: 'phone' },
+    el('a', { className: 'btn', href: 'tel:' + String(cfg.contact).replace(/[^\d+]/g, ''), textContent: '📞 ' + cfg.contact })));
+
+  if (!hello.title && !hello.text) removeSection('welcome');
+  if (!cfg.messages?.length) removeSection('story');
+  if (!cfg.gallery?.length) removeSection('gallery');
+  if (!$('#videos').children.length) removeSection('video');
+  if (!eventTimes(ev).valid) removeSection('countdown');
+  return f;
+}
+
+function removeSection(id) {
+  $('#' + id)?.remove();
+  $(`#nav a[href="#${id}"]`)?.remove();
+  if (id === 'welcome') $('.scroll-cue')?.remove();
+}
+
+function videoNode(v) {
+  const url = v.src || v.url || '';
+  const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);
+  const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  let media;
+  if (yt || vimeo) {
+    media = el('iframe', {
+      src: yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0` : `https://player.vimeo.com/video/${vimeo[1]}`,
+      title: v.caption || 'Video', loading: 'lazy', allow: 'fullscreen; encrypted-media; picture-in-picture', allowFullscreen: true
+    });
+    /* clicks inside a cross-origin player move focus into the iframe */
+    addEventListener('blur', () => { if (document.activeElement === media) $('#music').pause(); });
+  } else {
+    media = el('video', { controls: true, playsInline: true, preload: 'metadata', src: safeUrl(url), poster: safeUrl(v.poster) });
+    media.addEventListener('play', () => {
+      $('#music').pause();
+      $$('#videos video').forEach(o => { if (o !== media) o.pause(); });
+    });
+  }
+  const frame = el('div', { className: 'frame' }, media);
+  const fig = el('figure', { className: 'reveal' }, frame, v.caption && el('figcaption', { textContent: v.caption }));
+  media.onerror = () => frame.replaceChildren(el('p', { textContent: 'This video is unavailable.', style: 'padding:2rem' }));
+  return fig;
+}
+
+/* ---------- Whole-site background: scroll-linked photos, video, animation ---------- */
+function setupBackground(cfg) {
+  const b = cfg.background || {}, box = $('#bg');
+  box.style.setProperty('--dim', b.dim ?? 0.35);
+  const folder = (b.folder || 'assets/whole-background').replace(/\/$/, '');
+  const file = name => safeUrl(`${folder}/${name}`);
+
+  // 1. Handle multiple images for scroll effect
+  let imagesList = b.images || ['site-photo.jpg', 'site-photo.jpeg', 'site-photo.png', 'site-photo.webp', 'site-photo.JPG'];
+  if (typeof imagesList === 'string') imagesList = [imagesList];
+  
+  const imgElements = [];
+  
+  imagesList.forEach((src, index) => {
+    const img = el('img', { alt: '', src: file(src) });
+    img.style.objectPosition = b.position || 'center';
+    img.style.opacity = index === 0 ? '1' : '0';
+    // Elegant, slow fade for the background transition
+    img.style.transition = 'opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1)'; 
+    img.style.zIndex = '0';
+    
+    img.onload = () => {
+      box.appendChild(img);
+    };
+    img.onerror = () => {
+         console.warn(`Background image not found: ${src}`);
+         img.remove();
+    };
+    imgElements.push(img);
+  });
+
+  // 2. Scroll-linked crossfade logic
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        const scrollY = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        
+        if (maxScroll > 0 && imgElements.length > 1) {
+          const scrollProgress = Math.max(0, Math.min(1, scrollY / maxScroll)); 
+          const scaledProgress = scrollProgress * (imgElements.length - 1);
+          
+          const currentIndex = Math.floor(scaledProgress);
+          const nextIndex = Math.min(currentIndex + 1, imgElements.length - 1);
+          const fraction = scaledProgress - currentIndex;
+          
+          imgElements.forEach((img, i) => {
+              if (i === currentIndex) {
+                  img.style.opacity = '1';
+              } else if (i === nextIndex) {
+                  img.style.opacity = fraction.toString();
+              } else {
+                  img.style.opacity = '0';
+              }
+          });
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  // 3. Video Logic (stacked above photos)
+  if (b.type !== 'photo' && !reducedMotion) {
+    const v = el('video', { muted: true, defaultMuted: true, loop: true, autoplay: true, playsInline: true, preload: 'auto' });
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.style.cssText = 'opacity:0;transition:opacity 1s;z-index:1;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';
+    let failed = false;
+    v.addEventListener('playing', () => { v.style.opacity = 1; });
+    v.onerror = () => { failed = true; v.remove(); };
+    v.src = file('site-video.mp4');
+    box.append(v);
+    const play = () => { if (!failed) v.play().catch(() => {}); };
+    play();
+    document.addEventListener('click', play, { once: true });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
+  }
+
+  // 4. Animation Logic (stacked above video)
+  if (b.animation === false) return;
+  const script = el('script', { src: file('site-animation.js') });
+  script.onload = () => {
+    const canvas = el('canvas');
+    canvas.style.cssText = 'z-index:2;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;';
+    box.append(canvas);
+    try { window.siteAnimation(canvas, '', reducedMotion); } catch (err) { console.error(err); canvas.remove(); }
+  };
+  document.body.append(script);
+}
+
+/* ---------- Date and location from assets/event/event.js ---------- */
+function applyEventFile(cfg) {
+  const s = window.eventSettings, ev = cfg.event;
+  if (!s) return;
+  if (s.date) {
+    const d = String(s.date).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    const t = String(s.time || '12:00 PM').trim().match(/^(\d{1,2})(?::(\d{2}))?\s*([ap])?\.?m?\.?$/i);
+    const check = d && new Date(Date.UTC(+d[3], d[1] - 1, +d[2]));
+    if (!d || !t || check.getUTCMonth() !== d[1] - 1 || +t[2] > 59 || (t[3] ? +t[1] < 1 || +t[1] > 12 : +t[1] > 23))
+      throw new Error('In assets/event/event.js write date as month/day/year (01/23/2027) and time like 2:00 PM.');
+    const hour = t[3] ? (+t[1] % 12) + (t[3].toLowerCase() === 'p' ? 12 : 0) : +t[1];
+    const two = n => String(n).padStart(2, '0');
+    ev.start = `${d[3]}-${two(d[1])}-${two(d[2])}T${two(hour)}:${t[2] || '00'}:00+03:00`;
+    ev.end = new Date(new Date(ev.start).getTime() + 6 * 3600e3).toISOString();
+    ev.timeZone = 'Africa/Addis_Ababa'; ev.dateText = ''; ev.timeText = '';
+  }
+  if (s.venue !== undefined) ev.venue = s.venue;
+  if (s.address !== undefined) ev.address = s.address;
+  Object.assign(ev, readLocation(s.mapLink, [ev.venue, ev.address].filter(Boolean).join(', ')));
+}
+
+/* Turns a pasted Google Maps address, embed code or coordinates into a map. */
+function readLocation(input, fallback) {
+  let text = String(input || '').trim();
+  const result = { mapQuery: fallback, mapUrl: '', mapEmbed: '' };
+  if (!text) return result;
+  const frame = text.match(/src=["']([^"']+)["']/i);
+  if (frame) text = frame[1];
+  if (/^https:\/\/(www\.)?google\.[a-z.]+\/maps\/embed\?/i.test(text)) { result.mapEmbed = text; return result; }
+  let plain = text;
+  try { plain = decodeURIComponent(text); } catch { /* keep as typed */ }
+  const num = '(-?\\d{1,3}\\.\\d+)';
+  const point = plain.match(new RegExp(`!3d${num}!4d${num}`))
+    || plain.match(new RegExp(`[?&](?:q|query|ll|destination)=(?:loc:)?${num},[\\s+]*${num}`))
+    || plain.match(new RegExp(`@${num},${num}`))
+    || plain.match(new RegExp(`^${num}\\s*,\\s*${num}$`));
+  const isLink = /^https?:\/\//i.test(text);
+  if (isLink) result.mapUrl = text;
+  if (point) {
+    result.mapQuery = `${point[1]},${point[2]}`;
+    if (!isLink) result.mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + result.mapQuery;
+  } else {
+    const name = plain.match(/\/maps\/(?:place|search)\/([^/@?]+)/) || plain.match(/[?&](?:q|query)=([^&]+)/);
+    if (name) result.mapQuery = name[1].replace(/\+/g, ' ');
+    else if (!isLink) result.mapQuery = text;
+    else console.warn('This map link hides the position. Paste the long Google Maps address instead.');
+  }
+  return result;
+}
+
+/* ---------- Music ---------- */
+function setupMusic(cfg, L) {
+  const audio = $('#music'), player = $('#player'), btn = $('#playBtn'), src = safeUrl(cfg.music?.src);
+  if (!src) return { start() {} };
+  let broken = false;
+  audio.src = src;
+  audio.volume = Number($('#volume').value);
+  const sync = () => {
+    const on = !audio.paused;
+    player.classList.toggle('playing', on);
+    btn.setAttribute('aria-pressed', on);
+    btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
+  };
+  ['play', 'pause'].forEach(e => audio.addEventListener(e, sync));
+  audio.addEventListener('error', () => { broken = true; player.hidden = true; });
+  const play = () => audio.play().then(() => $$('#videos video').forEach(v => v.pause())).catch(() => toast(L.musicError));
+  btn.onclick = () => audio.paused ? play() : audio.pause();
+  $('#volume').oninput = e => { audio.volume = e.target.value; };
+  let resume = false;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { resume = !audio.paused; audio.pause(); } else if (resume) play();
+  });
+  return { start() { if (!broken) { player.hidden = false; play(); } } };
+}
+
+/* ---------- Door opening ---------- */
+function setupDoors(music) {
+  const cover = $('#cover'), main = $('#main'), flash = $('#flash');
+  let opened = false;
+  const open = () => {
+    if (opened) return;
+    opened = true;
+    music.start(); /* must run directly inside the click, for autoplay rules */
+    cover.classList.add('opening');
+    const wait = reducedMotion ? 50 : 2100;
+    setTimeout(() => flash.classList.add('on'), wait);
+    setTimeout(() => {
+      cover.hidden = true; main.hidden = false; $('#nav').hidden = false;
+      document.body.classList.remove('locked');
+      scrollTo({ top: 0, behavior: 'instant' });
+      flash.classList.remove('on');
+      observe();
+      $('#heroNames').focus({ preventScroll: true });
+    }, wait + (reducedMotion ? 50 : 850));
+  };
+  $('#openBtn').onclick = open;
+  $('.portal').onclick = open;
+}
+
+/* ---------- Scroll reveal and active navigation ---------- */
+function observe() {
+  if (!('IntersectionObserver' in window)) return $$('.reveal, .panel').forEach(n => n.classList.add('in'));
+  const reveal = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+  }), { threshold: .08 });
+  $$('.reveal').forEach(n => reveal.observe(n));
+  const panels = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); panels.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  $$('.panel').forEach(n => panels.observe(n));
+  const spy = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    $$('#nav a').forEach(a => {
+      const on = a.hash === '#' + e.target.id;
+      a.classList.toggle('active', on);
+    });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('#main > header, #main > section').forEach(s => spy.observe(s));
+}
+
+function setupNav(L) {
+  for (const id of ['home', 'welcome', 'story', 'gallery', 'video', 'event', 'countdown', 'card'])
+    $('#nav').append(el('a', { href: '#' + id, textContent: L[id], title: L[id] }));
+}
+
+/* ---------- Lightbox ---------- */
+function setupLightbox() {
+  const box = $('#lightbox'), img = $('img', box), cap = $('figcaption', box);
+  let index = 0, opener = null, x = null;
+  const items = () => $$('#photos button');
+  const show = i => {
+    const list = items(); index = (i + list.length) % list.length;
+    const source = $('img', list[index]);
+    img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
+    img.src = source.src; img.alt = source.alt;
+    cap.textContent = `${list[index].dataset.caption}  ${index + 1} / ${list.length}`.trim();
+  };
+  const close = () => { box.hidden = true; document.body.classList.remove('locked'); opener?.focus(); };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('#photos button');
+    if (!b) return;
+    opener = b; box.hidden = false; document.body.classList.add('locked');
+    show(items().indexOf(b)); $('.lb-close').focus();
+  });
+  $('.lb-close').onclick = close;
+  $('.lb-prev').onclick = () => show(index - 1);
+  $('.lb-next').onclick = () => show(index + 1);
+  box.onclick = e => { if (e.target === box) close(); };
+  document.addEventListener('keydown', e => {
+    if (box.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+    if (e.key === 'Tab') {
+      const f = $$('button', box), i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  box.addEventListener('touchstart', e => { x = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    if (x === null) return;
+    const d = e.changedTouches[0].clientX - x;
+    if (Math.abs(d) > 50) show(index + (d < 0 ? 1 : -1));
+  }, { passive: true });
+}
+
+/* ---------- Countdown ---------- */
+function setupCountdown(cfg, L) {
+  const { start, end, valid } = eventTimes(cfg.event);
+  if (!valid) return;
+  const cells = ['days', 'hours', 'minutes', 'seconds'].map(k => {
+    const n = el('strong', { textContent: '00' });
+    $('#clock').append(el('div', {}, n, el('small', { textContent: L[k] })));
+    return n;
+  });
+  let timer;
+  const tick = () => {
+    const now = Date.now(), s = Math.max(0, Math.floor((start - now) / 1000));
+    [s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach((v, i) => {
+      cells[i].textContent = String(Math.floor(v)).padStart(2, '0');
+    });
+    if (now >= start) {
+      $('#clock').hidden = true;
+      const m = $('#countMsg'); m.hidden = false; m.textContent = now < end ? L.today : L.passed;
+      if (now >= end) clearInterval(timer);
+    }
+  };
+  timer = setInterval(tick, 1000); tick();
+}
+
+/* ---------- Calendar file ---------- */
+function setupCalendar(cfg) {
+  $('#calBtn').onclick = () => {
+    const ev = cfg.event, { start, end } = eventTimes(ev);
+    const stamp = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
+    const esc = s => String(s || '').replace(/[\;,]/g, '\\$&').replace(/\n/g, '\\n');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ENKUVITE//Invitation//EN', 'BEGIN:VEVENT',
+      `UID:${start.getTime()}@enkuvite`, `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`,
+      `SUMMARY:${esc(cfg.names + ' – ' + (ev.title || ''))}`,
+      `LOCATION:${esc([ev.venue, ev.address].filter(Boolean).join(', '))}`,
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    Card.save(new Blob([ics], { type: 'text/calendar' }), 'invitation.ics');
+  };
+}
+
+/* ---------- Invitation card ---------- */
+async function setupCard(cfg, f, theme, L) {
+  const canvas = $('#cardCanvas'), ev = cfg.event;
+  canvas.setAttribute('aria-label', `${cfg.names}, ${ev.title}, ${f.date}, ${f.time}, ${ev.venue}`);
+  const file = (cfg.fileName || 'invitation-card').replace(/[^\w-]/g, '-');
+  try {
+    if (!await Card.picture(canvas, safeUrl(cfg.card?.image))) await Card.draw(canvas, {
+      eyebrow: cfg.cover?.eyebrow || '', names: cfg.names, title: ev.title || '', date: f.date, time: f.time,
+      venue: ev.venue || '', address: ev.address || '', brand: cfg.brand || 'ENKUVITE ዕንቁ ቫይት'
+    }, theme);
+    for (const [id, kind] of [['#pngBtn', 'png'], ['#pdfBtn', 'pdf']]) {
+      const b = $(id); b.disabled = false;
+      b.onclick = () => Card[kind](canvas, file).catch(() => toast(L.cardError));
+    }
+  } catch (err) { console.error(err); toast(L.cardError); }
+}
+
+(async function init() {
+  try {
+    console.log("ENKUVITE: Starting initialization...");
+    const cfg = await load();
+    applyEventFile(cfg);
+    const L = { ...LABELS, ...cfg.labels };
+    const theme = applyTheme(cfg.theme);
+    setupNav(L);
+    const f = render(cfg, L);
+    setupBackground(cfg);
+    $$('#main > section, #main > footer').forEach(n => { n.classList.remove('reveal'); n.classList.add('panel'); });
+    $$('#main > section > h2').forEach(n => n.classList.remove('reveal'));
+    $$('.facts, .actions, .map').forEach(n => n.classList.remove('reveal'));
+    setupDoors(setupMusic(cfg, L));
+    setupLightbox();
+    setupCountdown(cfg, L);
+    setupCalendar(cfg);
+    $('#cover').hidden = false;
+    $('#loader').hidden = true;
+    setupCard(cfg, f, theme, L);
+    console.log("ENKUVITE: Initialization complete.");
+  } catch (err) {
+    console.error("ENKUVITE Initialization Error:", err);
+    const loaderText = $('#loaderText');
+    if (loaderText) {
+      loaderText.innerHTML = `<span style="color:#ff6b6b;font-weight:bold;">Setup Error</span><br><small style="font-size:0.8em;">${err.message}</small><br><br><small style="font-size:0.7em;opacity:0.7;">Check the browser console (F12) for more details.</small>`;
+    }
+  }
+})();
+</script>
+</body>
+</html>
